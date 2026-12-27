@@ -64,16 +64,16 @@ Prefer the server without the skills? `claude mcp add --transport http gsc-wizar
 
 ### Cursor
 
-This repository is also a Cursor plugin (manifest in `.cursor-plugin/`, server in `mcp.json`). To add only the server, click the button; Cursor then opens the GSC Wizard sign-in (OAuth), so no key is needed:
+This repository is also a Cursor plugin (manifest in `.cursor-plugin/`, server in `mcp.json`). To add only the server, open this link; Cursor then opens the GSC Wizard sign-in (OAuth), so no key is needed:
 
-[![Add Rank Checker by GSC Wizard to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=gsc-wizard-rank-checker&config=eyJ1cmwiOiJodHRwczovL21jcC5nc2N3aXphcmQuY29tL21jcC9yYW5rLWNoZWNrZXIifQ%3D%3D)
+[Add Rank Checker by GSC Wizard to Cursor](https://cursor.com/install-mcp?name=gsc-wizard-rank-checker&config=eyJ1cmwiOiJodHRwczovL21jcC5nc2N3aXphcmQuY29tL21jcC9yYW5rLWNoZWNrZXIifQ%3D%3D)
 
 ## Example prompts
 
 - "Which keywords should I track for sc-domain:example.com in the Netherlands on mobile?"
 - "How did my tracked keywords do this week?"
 - "Give me a ranking report for the last 28 days"
-- "Why did 'running shoes' drop in my keyword set?"
+- "Why did 'office chairs' drop in my keyword set?"
 - "Clean up my keyword set: remove the keywords that never rank"
 
 ## How the skills are built
