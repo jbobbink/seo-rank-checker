@@ -49,7 +49,7 @@ Offer the track-keywords skill to fill the freed room with striking-distance and
 
 ## Errors
 
-If any tool call fails with an authentication or subscription error, tell the user to run `/mcp` to (re)authenticate, and that a GSC Wizard account with an active plan or trial plus a connected Google Search Console account is required. If `remove_rank_keywords` is refused or not available, the connection may have read-only access or the property may be shared with the user as read-only; say so and give the confirmed list so the property owner or a collaborator with full access can remove the keywords in the Rank Checker. If a period longer than 7 days is refused as not available yet, use `days: 7` and say the analysis covers only the last week, which is too short to call a keyword dead. If the property is not found, re-run `list_sites` and suggest close matches rather than guessing.
+If any tool call fails with an authentication or subscription error, tell the user to reconnect GSC Wizard and sign in again, and that a GSC Wizard account with an active plan or trial plus a connected Google Search Console account is required. If `remove_rank_keywords` is refused or not available, the connection may have read-only access or the property may be shared with the user as read-only; say so and give the confirmed list so the property owner or a collaborator with full access can remove the keywords in the Rank Checker. If a period longer than 7 days is refused as not available yet, use `days: 7` and say the analysis covers only the last week, which is too short to call a keyword dead. If the property is not found, re-run `list_sites` and suggest close matches rather than guessing.
 
 ## Grounding
 

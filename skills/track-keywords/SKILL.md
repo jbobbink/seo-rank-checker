@@ -22,7 +22,7 @@ Before you start, keep in mind what the Rank Checker measures, and say it to the
    - Leave out one-off long phrases with a handful of impressions, misspellings and queries for things the site does not offer: they mostly show as not ranking and clutter the report.
    These rows cover all countries and devices together, so a query that is strong overall can still be weak in the market the set will track. For a borderline candidate, `get_query_performance` with `siteUrl` and the exact `query` shows its daily trend over the same dates, so you can tell a steady ranking from a single spike before proposing it. Query rows only include the queries Google lists; `coverage.hiddenClicksShare` says what share of clicks has no query row, so mention it when it is large.
 
-4. **Propose the list and agree the settings.** Show the candidates in a compact table (query, clicks, impressions, position, why it was picked), grouped by reason, and suggest a set size the user can act on (30 to 150 keywords is a good start). Then ask the user to confirm, in one message:
+4. **Propose the list and agree the details.** Show the candidates in a compact table (query, clicks, impressions, position, why it was picked), grouped by reason, and suggest a set size the user can act on (30 to 150 keywords is a good start). Then ask the user to confirm, in one message:
    - the **country**: an ISO 3166-1 alpha-3 code such as NLD, GBR, USA or DEU, or "all";
    - the **device**: DESKTOP, MOBILE, TABLET or "all";
    - the **keyword list**, with any they want to add or drop;
@@ -31,7 +31,7 @@ Before you start, keep in mind what the Rank Checker measures, and say it to the
 
 5. **Create the set or add to it.** Call `add_rank_keywords` with `siteUrl` and `keywords` (at most 500 per call), and either:
    - `name` plus the optional `country`, `device`, `alertThreshold`, `alertDirection` and `emailAlerts` to create a new set, or
-   - `setId` alone to add to an existing set. Passing any of the new-set settings together with `setId` is refused.
+   - `setId` alone to add to an existing set. Passing any of the new-set arguments together with `setId` is refused.
    Keywords are lowercased, trimmed and deduplicated, and one longer than 200 characters is skipped. Report `created`, `setName`, `added`, `alreadyInSet`, `tooLong`, `skippedOverCap` (keywords left out because the set reached 500) and `keywordCount`.
 
 6. **Explain when the data appears.** Quote the result's `message`, then explain it:
@@ -52,7 +52,7 @@ Offer to come back once the first check has run: the rank-report skill gives the
 
 ## Errors
 
-If any tool call fails with an authentication or subscription error, tell the user to run `/mcp` to (re)authenticate, and that a GSC Wizard account with an active plan or trial plus a connected Google Search Console account is required. `get_account_info` tells which part is missing: `access.level` is "paid" during a trial or plan and "free" without one, `googleAccounts` lists the connected Google accounts, and `apiKey.scope` is "read" when the connection may not change anything. If `add_rank_keywords` is refused or not available, the connection may have read-only access or the property may be shared with the user as read-only; say so and give the agreed list so the user or the property owner can add it in the Rank Checker. If a country code is refused, ask for an ISO 3166-1 alpha-3 code. If the property is not found, re-run `list_sites` and suggest close matches rather than guessing. If a tool says the Rank Checker is not available yet, report that message and stop.
+If any tool call fails with an authentication or subscription error, tell the user to reconnect GSC Wizard and sign in again, and that a GSC Wizard account with an active plan or trial plus a connected Google Search Console account is required. `get_account_info` tells which part is missing: `access.level` is "paid" during a trial or plan and "free" without one, `googleAccounts` lists the connected Google accounts, and it reports a scope of "read" when the connection may not change anything. If `add_rank_keywords` is refused or not available, the connection may have read-only access or the property may be shared with the user as read-only; say so and give the agreed list so the user or the property owner can add it in the Rank Checker. If a country code is refused, ask for an ISO 3166-1 alpha-3 code. If the property is not found, re-run `list_sites` and suggest close matches rather than guessing. If a tool says the Rank Checker is not available yet, report that message and stop.
 
 ## Grounding
 

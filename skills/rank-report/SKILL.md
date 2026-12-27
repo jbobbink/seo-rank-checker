@@ -13,7 +13,7 @@ What the numbers are: positions are the average position Google Search Console r
 
 1. **Resolve the property.** If the user's request or the conversation names a property, use it. Site URLs use GSC formats: `sc-domain:example.com` or `https://www.example.com/`. Otherwise call `list_sites` and pick the obvious match; if several fit, ask which one.
 
-2. **List the sets.** Call `list_rank_keyword_sets` with `siteUrl`. Report on every set unless the user named one. For each set note `name`, `country` and `device` (null means all), `keywordCount`, `lastCheckedAt`, `dataUpTo` (the newest day stored) and `lastCheckStatus`. When `lastCheckStatus` is not "ok", quote `lastCheckError` and say the figures may be older than usual; "no_access" and "token_error" mean the Google connection behind the property needs attention in GSC Wizard. If `sets` is empty, say so, quote `emptyBecause` and offer the track-keywords skill.
+2. **List the sets.** Call `list_rank_keyword_sets` with `siteUrl`. Report on every set unless the user named one. For each set note `name`, `country` and `device` (null means all), `keywordCount`, `lastCheckedAt`, `dataUpTo` (the newest day stored) and `lastCheckStatus`. When `lastCheckStatus` is not "ok", quote `lastCheckError` and say the figures may be older than usual; A status that points at Google access (such as "no_access") means the Google connection behind the property needs attention in GSC Wizard. If `sets` is empty, say so, quote `emptyBecause` and offer the track-keywords skill.
 
 3. **Pick the period.** `get_rank_keyword_data` takes `days` as 7 (the default), 28, 91, 182, 365 or 485, and nothing else. Map the user's phrasing to the nearest value (a week is 7, a month 28, a quarter 91, half a year 182, a year 365, everything Search Console keeps 485) and say which you used. Each period ends on the set's newest stored day and is compared with the same number of days directly before it.
 
@@ -61,7 +61,7 @@ For keywords that dropped sharply, offer the rank-drops skill. For sets full of 
 
 ## Errors
 
-If any tool call fails with an authentication or subscription error, tell the user to run `/mcp` to (re)authenticate, and that a GSC Wizard account with an active plan or trial plus a connected Google Search Console account is required; `get_account_info` shows the plan (`access.level`, "free" without an active plan or trial) and the connected Google accounts (`googleAccounts`). If the property is not found, re-run `list_sites` and suggest close matches rather than guessing. If a set id is not found, re-run `list_rank_keyword_sets`. If a period longer than 7 days is refused as not available yet, fall back to `days: 7` and say so. If a single tool fails for another reason, report the gap and complete the rest of the report.
+If any tool call fails with an authentication or subscription error, tell the user to reconnect GSC Wizard and sign in again, and that a GSC Wizard account with an active plan or trial plus a connected Google Search Console account is required; `get_account_info` shows the plan (`access.level`, "free" without an active plan or trial) and the connected Google accounts (`googleAccounts`). If the property is not found, re-run `list_sites` and suggest close matches rather than guessing. If a set id is not found, re-run `list_rank_keyword_sets`. If a period longer than 7 days is refused as not available yet, fall back to `days: 7` and say so. If a single tool fails for another reason, report the gap and complete the rest of the report.
 
 ## Grounding
 

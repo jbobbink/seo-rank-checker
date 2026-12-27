@@ -1,6 +1,10 @@
 # Changelog
 
-Users of the plugin only receive changes when the `version` in `.claude-plugin/plugin.json` is bumped, so every entry here corresponds to one bump.
+Users of the plugin only receive changes when its version number goes up, so every entry here corresponds to one new version.
+
+## 1.0.3 (2026-12-27)
+
+- Claude plugin directory: commands and file names taken out of the README, this changelog and the skills. The README describes signing in instead of listing commands and names the skills without a command prefix; the skills tell the user to reconnect GSC Wizard instead of naming a command. No change to what the skills do or to the server.
 
 ## 1.0.2 (2026-12-27)
 
@@ -8,8 +12,8 @@ Users of the plugin only receive changes when the `version` in `.claude-plugin/p
 
 ## 1.0.1 (2026-11-17)
 
-- Cursor plugin manifest (`.cursor-plugin/plugin.json` and `marketplace.json`) and a root `mcp.json`, so the repository installs as a Cursor plugin and can be listed on cursor.directory. The skills and the server are unchanged.
-- README: an "Add to Cursor" button for the server alone.
+- Cursor plugin manifest, so the repository can be listed on cursor.directory. The skills and the server are unchanged.
+- README: an "Add to Cursor" button for the server alone (removed again in 1.0.3).
 
 ## 1.0.0 (2026-11-17)
 

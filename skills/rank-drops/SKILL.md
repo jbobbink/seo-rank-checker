@@ -65,7 +65,7 @@ Offer the rank-report skill for the full picture of the set, and the track-keywo
 
 ## Errors
 
-If any tool call fails with an authentication or subscription error, tell the user to run `/mcp` to (re)authenticate, and that a GSC Wizard account with an active plan or trial plus a connected Google Search Console account is required. If the property is not found, re-run `list_sites` and suggest close matches rather than guessing. If `get_query_performance` returns an empty `daily` with `emptyBecause`, the exact query has no rows in that window; say so instead of reading it as zero. If a single tool fails for another reason, report the gap and complete the analysis with the remaining data.
+If any tool call fails with an authentication or subscription error, tell the user to reconnect GSC Wizard and sign in again, and that a GSC Wizard account with an active plan or trial plus a connected Google Search Console account is required. If the property is not found, re-run `list_sites` and suggest close matches rather than guessing. If `get_query_performance` returns an empty `daily` with `emptyBecause`, the exact query has no rows in that window; say so instead of reading it as zero. If a single tool fails for another reason, report the gap and complete the analysis with the remaining data.
 
 ## Grounding
 
