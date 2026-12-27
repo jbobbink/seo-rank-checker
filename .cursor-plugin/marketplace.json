@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Rank Checker by GSC Wizard: daily Google rankings for the keywords you choose, from your own Search Console data",
-    "version": "1.0.3"
+    "version": "1.0.4"
   },
   "plugins": [
     {
